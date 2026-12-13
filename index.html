@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sanika.kadav — Memory Match: The Brain Game</title>
+
+  <!-- Modern Google Fonts with clean system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Connect external stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Decorative Pastel Background Blobs -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <!-- Confetti Layer (used when player wins a round) -->
+  <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+
+  <!-- =====================================================
+       WEBSITE HEADER / NAVIGATION BAR
+       ===================================================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#hero" class="site-logo" id="brand-home">
+        <span class="logo-badge" aria-hidden="true">🧠</span>
+        <span class="logo-text">
+          <span class="logo-domain">sanika.kadav</span>
+          <span class="logo-sub">Memory Match</span>
+        </span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="#play-section" class="nav-link">Play Game</a>
+        <a href="#how-to-play" class="nav-link">How to Play</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#records" class="nav-link">Records</a>
+      </nav>
+
+      <!-- Header Right Actions -->
+      <div class="nav-actions">
+        <button
+          type="button"
+          id="sound-toggle-btn"
+          class="btn-sound"
+          aria-label="Toggle sound effects"
+          aria-pressed="true"
+        >
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+          <span id="sound-label">Sound: On</span>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================
+         HERO SECTION
+         ===================================================== -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill-tag">Welcome to sanika.kadav</span>
+          <h1 class="hero-title">
+            Sharpen Your Mind with
+            <span class="gradient-text">Memory Match</span>
+          </h1>
+          <p class="hero-description">
+            A calm, pastel brain-training game built for focus, speed, and fun.
+            Flip cards, spot matching pairs, build combo streaks, and set new
+            personal records right in your browser.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#play-section" id="hero-play-btn" class="btn btn-primary btn-lg">
+              <span>Play Now</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#how-to-play" class="btn btn-soft">
+              How to Play
+            </a>
+          </div>
+
+          <div class="hero-highlights">
+            <span>✨ 3 Difficulty Modes</span>
+            <span>⏱️ Live Timer &amp; Streaks</span>
+            <span>🏆 Saved Best Scores</span>
+          </div>
+        </div>
+
+        <!-- Decorative Hero Showcase Card -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="preview-stage">
+            <div class="preview-card preview-back">✦</div>
+            <div class="preview-card preview-front">🌸</div>
+            <div class="preview-card preview-front preview-pink">🦋</div>
+            <div class="preview-card preview-back">✦</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PLAYABLE GAME SECTION (ALL 4 GAME SCREENS)
+         ===================================================== -->
+    <section id="play-section" class="game-section" aria-label="Play Memory Match">
+      <div class="container">
+        <div class="section-heading">
+          <span class="pill-tag">Interactive Arcade</span>
+          <h2 class="section-title">Play Memory Match</h2>
+          <p class="section-subtitle">
+            Everything runs right here on <strong>sanika.kadav</strong> — choose your difficulty and start matching!
+          </p>
+        </div>
+
+        <div class="game-stage-frame">
+          <!-- GAME SCREEN 1: WELCOME -->
+          <div id="welcome-screen" class="screen active" aria-labelledby="welcome-title">
+            <div class="glass-card welcome-card">
+              <div class="hero-badge" aria-hidden="true">
+                <div class="mini-card mini-card-left">🌸</div>
+                <div class="mini-card mini-card-center">🧠</div>
+                <div class="mini-card mini-card-right">💎</div>
+              </div>
+
+              <p class="eyebrow">The Brain Game</p>
+              <h3 id="welcome-title" class="game-title">Memory Match</h3>
+              <p class="welcome-subtitle">
+                Flip two cards at a time, remember their positions, and clear the
+                board in as few moves as possible!
+              </p>
+
+              <div class="rules-pills">
+                <div class="rule-pill">🃏 Flip 2 cards</div>
+                <div class="rule-pill">✨ Match pairs</div>
+                <div class="rule-pill">🏆 Beat your score</div>
+              </div>
+
+              <button type="button" id="start-btn" class="btn btn-primary btn-lg">
+                <span>Start Game</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- GAME SCREEN 2: DIFFICULTY SELECTION -->
+          <div id="difficulty-screen" class="screen" aria-labelledby="difficulty-title">
+            <div class="glass-card difficulty-card-wrapper">
+              <p class="eyebrow">Step 1</p>
+              <h3 id="difficulty-title" class="section-title">Choose Difficulty</h3>
+              <p class="section-subtitle">
+                Pick a grid size that matches your mood. Your best score is saved for each level!
+              </p>
+
+              <div class="difficulty-grid">
+                <button
+                  type="button"
+                  class="difficulty-option difficulty-easy"
+                  data-difficulty="easy"
+                >
+                  <div class="diff-header">
+                    <span class="diff-emoji" aria-hidden="true">🌷</span>
+                    <span class="diff-tag">Relaxed</span>
+                  </div>
+                  <h4 class="diff-name">Easy</h4>
+                  <p class="diff-details">4 × 3 Grid · 6 Pairs</p>
+                  <div class="diff-best">
+                    Best Score: <strong id="best-easy">0</strong>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  class="difficulty-option difficulty-medium"
+                  data-difficulty="medium"
+                >
+                  <div class="diff-header">
+                    <span class="diff-emoji" aria-hidden="true">🦋</span>
+                    <span class="diff-tag">Popular</span>
+                  </div>
+                  <h4 class="diff-name">Medium</h4>
+                  <p class="diff-details">4 × 4 Grid · 8 Pairs</p>
+                  <div class="diff-best">
+                    Best Score: <strong id="best-medium">0</strong>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  class="difficulty-option difficulty-hard"
+                  data-difficulty="hard"
+                >
+                  <div class="diff-header">
+                    <span class="diff-emoji" aria-hidden="true">🔮</span>
+                    <span class="diff-tag">Challenge</span>
+                  </div>
+                  <h4 class="diff-name">Hard</h4>
+                  <p class="diff-details">6 × 4 Grid · 12 Pairs</p>
+                  <div class="diff-best">
+                    Best Score: <strong id="best-hard">0</strong>
+                  </div>
+                </button>
+              </div>
+
+              <button type="button" id="back-to-welcome-btn" class="btn btn-ghost">
+                ← Back to Game Home
+              </button>
+            </div>
+          </div>
+
+          <!-- GAME SCREEN 3: MAIN GAME BOARD -->
+          <div id="game-screen" class="screen" aria-label="Memory Match Game Board">
+            <div class="game-container">
+              <div class="game-controls">
+                <div class="controls-left">
+                  <button type="button" id="change-difficulty-btn" class="btn btn-soft btn-sm">
+                    ← Levels
+                  </button>
+                  <span id="current-difficulty-badge" class="level-badge">Easy</span>
+                  <span id="pairs-display" class="pairs-badge">0 / 6 Pairs</span>
+                </div>
+
+                <button type="button" id="restart-btn" class="btn btn-secondary btn-sm">
+                  <span aria-hidden="true">↻</span>
+                  <span>Restart Game</span>
+                </button>
+              </div>
+
+              <div class="stats-bar">
+                <div class="stat-box">
+                  <span class="stat-label">Time</span>
+                  <span id="timer-display" class="stat-value">00:00</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">Moves</span>
+                  <span id="moves-display" class="stat-value">0</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">Score</span>
+                  <span id="score-display" class="stat-value">0</span>
+                </div>
+                <div class="stat-box stat-box-best">
+                  <span class="stat-label">Best</span>
+                  <span id="best-score-display" class="stat-value">0</span>
+                </div>
+              </div>
+
+              <div id="game-board" class="game-board" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- GAME SCREEN 4: WINNING SCREEN -->
+          <div id="win-screen" class="screen" aria-labelledby="win-title">
+            <div class="glass-card win-card">
+              <div class="win-trophy" aria-hidden="true">🏆</div>
+              <div id="new-best-badge" class="new-best-badge hidden">
+                ✨ New Best Score!
+              </div>
+
+              <h3 id="win-title" class="section-title">Congratulations!</h3>
+              <p id="win-message" class="section-subtitle">
+                Amazing memory! You matched every pair on the board.
+              </p>
+
+              <div class="win-stats-grid">
+                <div class="win-stat">
+                  <span class="win-stat-label">Final Score</span>
+                  <span id="final-score" class="win-stat-value">0</span>
+                </div>
+                <div class="win-stat">
+                  <span class="win-stat-label">Time Taken</span>
+                  <span id="final-time" class="win-stat-value">00:00</span>
+                </div>
+                <div class="win-stat">
+                  <span class="win-stat-label">Total Moves</span>
+                  <span id="final-moves" class="win-stat-value">0</span>
+                </div>
+                <div class="win-stat win-stat-highlight">
+                  <span class="win-stat-label">Best Score</span>
+                  <span id="final-best-score" class="win-stat-value">0</span>
+                </div>
+              </div>
+
+              <div class="win-actions">
+                <button type="button" id="play-again-btn" class="btn btn-primary btn-lg">
+                  <span>Play Again</span>
+                  <span aria-hidden="true">↻</span>
+                </button>
+                <button type="button" id="win-difficulty-btn" class="btn btn-soft">
+                  Change Difficulty
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         HOW TO PLAY SECTION
+         ===================================================== -->
+    <section id="how-to-play" class="info-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="pill-tag">Simple Rules</span>
+          <h2 class="section-title">How to Play</h2>
+          <p class="section-subtitle">
+            Easy to learn in seconds, rewarding to master as you memorize the board.
+          </p>
+        </div>
+
+        <div class="info-cards-grid">
+          <article class="info-card">
+            <span class="step-number">01</span>
+            <h3>Select Your Level</h3>
+            <p>
+              Choose <strong>Easy</strong> (12 cards), <strong>Medium</strong> (16 cards),
+              or <strong>Hard</strong> (24 cards) depending on the challenge you want.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="step-number">02</span>
+            <h3>Flip &amp; Remember</h3>
+            <p>
+              Click any two cards to reveal their symbols. Matching pairs stay
+              open, while mismatches flip back over after a short pause.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="step-number">03</span>
+            <h3>Build Streak Combos</h3>
+            <p>
+              Chain consecutive matches for bonus points and finish all pairs to
+              lock in a new personal best on <strong>sanika.kadav</strong>!
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         FEATURES & SCORING SECTION
+         ===================================================== -->
+    <section id="features" class="info-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="pill-tag">Game Highlights</span>
+          <h2 class="section-title">Features &amp; Scoring</h2>
+          <p class="section-subtitle">
+            Designed with smooth animations, responsive controls, and clear scoring rules.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feature-icon" aria-hidden="true">🎯</div>
+            <div>
+              <h3>Streak Scoring</h3>
+              <p>Earn <strong>+100</strong> points per match plus <strong>+25</strong> per consecutive streak. Wrong pairs deduct 10 points (never below 0).</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon" aria-hidden="true">🔊</div>
+            <div>
+              <h3>Synthesized Sound Effects</h3>
+              <p>Gentle chime tones for flips, matches, mismatches, and wins — toggleable anytime from the top bar.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon" aria-hidden="true">📱</div>
+            <div>
+              <h3>Play on Any Device</h3>
+              <p>Responsive grid automatically adjusts card sizes for phones, tablets, and desktop screens.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon" aria-hidden="true">💾</div>
+            <div>
+              <h3>Browser Score Memory</h3>
+              <p>Your highest score for each difficulty stays saved locally using <code>localStorage</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PERSONAL RECORDS SECTION
+         ===================================================== -->
+    <section id="records" class="info-section">
+      <div class="container">
+        <div class="glass-card records-card">
+          <div class="section-heading">
+            <span class="pill-tag">Scoreboard</span>
+            <h2 class="section-title">Your Personal Records</h2>
+            <p class="section-subtitle">
+              Live high scores saved on this browser for <strong>sanika.kadav</strong>.
+            </p>
+          </div>
+
+          <div class="records-grid">
+            <div class="record-box">
+              <span class="record-emoji" aria-hidden="true">🌷</span>
+              <span class="record-level">Easy Best</span>
+              <strong id="record-easy" class="record-score">0</strong>
+            </div>
+            <div class="record-box">
+              <span class="record-emoji" aria-hidden="true">🦋</span>
+              <span class="record-level">Medium Best</span>
+              <strong id="record-medium" class="record-score">0</strong>
+            </div>
+            <div class="record-box">
+              <span class="record-emoji" aria-hidden="true">🔮</span>
+              <span class="record-level">Hard Best</span>
+              <strong id="record-hard" class="record-score">0</strong>
+            </div>
+          </div>
+
+          <div class="records-actions">
+            <button type="button" id="reset-scores-btn" class="btn btn-soft btn-sm">
+              Reset Saved Scores
+            </button>
+            <span id="reset-status-msg" class="reset-status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================
+       WEBSITE FOOTER
+       ===================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>sanika.kadav</strong> · Memory Match – The Brain Game
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Top</a>
+        <a href="#play-section">Play</a>
+        <a href="#how-to-play">How to Play</a>
+        <a href="#records">Records</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Connect external JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
